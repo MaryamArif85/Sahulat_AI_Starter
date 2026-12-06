@@ -5,6 +5,17 @@
 **GitHub Repo:** https://github.com/MaryamArif85/Sahulat_AI_Starter
 **Live Demo:** https://sahulataistarter-byjnspwdxzjyjgvfhkuupv.streamlit.app/
 
+## 📸 Live Demo Screenshots
+
+### 1. Home Page + Booking History
+![Home](images/ui-home.png)
+
+### 2. Agent Finding Electrician in Clifton
+![Booking Search](images/ui-booking-search.png)
+
+### 3. Booking Confirmed - B008074
+![Booking Confirmed](images/ui-booking-confirmed.png)
+
 ## Problem
 Karachi households juggle 5+ apps for electrician, plumber, doctor, and payments. Roman Urdu users are often ignored, and booking flows suffer from failures, lack of memory, and missing execution traces.
 
