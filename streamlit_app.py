@@ -4,6 +4,7 @@ from app.agents import orchestrator, reset_session_state, TRACE, MEMORY, SESSION
 from app.database import query
 import sqlite3
 from pathlib import Path
+import sys
 import subprocess
 
 DB_PATH = Path(__file__).resolve().parent / "sahulat.db"
@@ -20,7 +21,7 @@ if DB_PATH.exists():
 if need_seed:
     if DB_PATH.exists():
         DB_PATH.unlink()
-    subprocess.run(["python", "db_setup.py"], check=False)
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "db_setup.py")], check=False)
 
 st.set_page_config(page_title="Sahulat AI - Concierge", page_icon="🏠", layout="wide")
 st.title("🏠 Sahulat AI — One App for Everyday Services")
