@@ -21,7 +21,7 @@ if DB_PATH.exists():
 if need_seed:
     if DB_PATH.exists():
         DB_PATH.unlink()
-        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "db_setup.py")], check=False)
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "app" / "db_setup.py")], check=False)
 
 st.set_page_config(page_title="Sahulat AI - Concierge", page_icon="🏠", layout="wide")
 st.title("🏠 Sahulat AI — One App for Everyday Services")
