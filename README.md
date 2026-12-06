@@ -1,8 +1,9 @@
 # 🏠 Sahulat AI — One App for Everyday Services
 
-**FemHack 2026 — Option 4: Agentic AI Platform | Team: Sahulat AI**
+**Agentic AI Platform | Team: Sahulat AI**
 
-Live Demo: `[Add Streamlit Cloud Link]` | Eval: `10/10 (100%)`
+**GitHub Repo:** https://github.com/MaryamArif85/Sahulat_AI_Starter
+**Live Demo:** https://sahulataistarter-byjnspwdxzjyjgvfhkuupv.streamlit.app/
 
 ## Problem
 Karachi households juggle 5+ apps for electrician, plumber, doctor, and payments. Roman Urdu users are often ignored, and booking flows suffer from failures, lack of memory, and missing execution traces.
@@ -11,6 +12,7 @@ Karachi households juggle 5+ apps for electrician, plumber, doctor, and payments
 A WhatsApp-style AI concierge supporting both English and Roman Urdu:
 - **Orchestrator + 3 Specialist Agents:** `HomeAgent`, `HealthAgent`, and `PolicyAgent` (plus booking support lookup)
 - **Persistent SQLite Bookings:** Booking records survive app restarts
+- **Cloud-ready:** On Streamlit Cloud, `sahulat.db` auto-seeds from CSVs on first run via `db_setup.py`
 - **Guardrails:** Confirmation required before payment, Rs 10,000 session spend limit, PII masking, and prompt/safety refusal checks
 - **Full Tracing:** Real-time trace visibility in the sidebar and persisted to `trace.log`
 
