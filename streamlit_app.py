@@ -4,17 +4,27 @@ from app.agents import orchestrator, reset_session_state, TRACE, MEMORY, SESSION
 from app.database import query
 import sqlite3
 from pathlib import Path
+import subprocess
 
-
-# Auto-create sahulat.db on Streamlit Cloud if missing
 DB_PATH = Path(__file__).resolve().parent / "sahulat.db"
-if not DB_PATH.exists():
-    import db_setup  # runs once, loads all CSVs -> creates bookings, customers, etc.
+need_seed = True
+if DB_PATH.exists():
+    try:
+        _c = sqlite3.connect(DB_PATH)
+        _r = _c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='bookings'").fetchone()
+        _c.close()
+        if _r:
+            need_seed = False
+    except Exception:
+        pass
+if need_seed:
+    if DB_PATH.exists():
+        DB_PATH.unlink()
+    subprocess.run(["python", "db_setup.py"], check=False)
 
 st.set_page_config(page_title="Sahulat AI - Concierge", page_icon="🏠", layout="wide")
 st.title("🏠 Sahulat AI — One App for Everyday Services")
 st.caption("Home Services • Health • Policy | English / Roman Urdu | FemHack Final-Year Build")
-
 with st.sidebar:
     st.header("🔍 Live Trace — Real Agent Steps")
     st.caption("Backed by agents.TRACE + trace.log (PII masked)")
