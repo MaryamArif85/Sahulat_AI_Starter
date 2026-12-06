@@ -2,6 +2,14 @@ import time
 import streamlit as st
 from app.agents import orchestrator, reset_session_state, TRACE, MEMORY, SESSION_SPEND
 from app.database import query
+import sqlite3
+from pathlib import Path
+
+
+# Auto-create sahulat.db on Streamlit Cloud if missing
+DB_PATH = Path(__file__).resolve().parent / "sahulat.db"
+if not DB_PATH.exists():
+    import db_setup  # runs once, loads all CSVs -> creates bookings, customers, etc.
 
 st.set_page_config(page_title="Sahulat AI - Concierge", page_icon="🏠", layout="wide")
 st.title("🏠 Sahulat AI — One App for Everyday Services")
